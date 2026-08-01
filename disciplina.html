@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Disciplina</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #FBFAF7; color: #17191B; font-family: 'Public Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: #1B5FA8; text-decoration: none; }
+  a:hover { color: #D8613C; }
+  html { scroll-behavior: smooth; }
+</style>
+</helmet>
+
+<div style="min-height:100vh">
+
+  <header style="position:sticky;top:0;z-index:20;background:rgba(251,250,247,0.92);backdrop-filter:blur(8px);border-bottom:1px solid #E9E6DE">
+    <nav style="max-width:1180px;margin:0 auto;padding:16px 28px;display:flex;align-items:center;justify-content:space-between;gap:24px">
+      <a href="index.html" style="display:flex;align-items:center">
+        <img src="./cabecalho.png" alt="Eng. Emílio Queiroz" style="height:56px;width:auto;display:block" />
+      </a>
+      <div style="display:flex;align-items:center;gap:26px;font-size:14.5px;font-weight:500">
+        <a href="#ementa" style="color:#4A4F55">Ementa</a>
+        <a href="#bibliografia" style="color:#4A4F55">Bibliografia</a>
+        <a href="#cronograma" style="color:#4A4F55">Cronograma</a>
+        <a href="index.html" style="color:#4A4F55">← Todas as disciplinas</a>
+      </div>
+    </nav>
+  </header>
+
+  <section style="max-width:1180px;margin:0 auto;padding:56px 28px 44px">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
+      <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#1B5FA8;background:#EDF2FA;padding:5px 10px;border-radius:6px">{{ curso.codigo }}</span>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#8A8F95">{{ curso.nivel }} · {{ curso.periodo }}</span>
+    </div>
+    <h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:44px;line-height:1.1;letter-spacing:-0.03em;margin:0 0 18px;max-width:20ch;text-wrap:pretty">{{ curso.nome }}</h1>
+    <p style="font-size:18px;line-height:1.65;color:#55595F;margin:0 0 34px;max-width:62ch;text-wrap:pretty">{{ curso.resumo }}</p>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,240px));gap:16px">
+      <div style="background:#fff;border:1px solid #E6E3DC;border-radius:14px;padding:16px 18px">
+        <p style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.06em;color:#A0A4A8;margin:0 0 6px">CARGA HORÁRIA</p>
+        <p style="margin:0;font-weight:600;font-size:15px">{{ curso.cargaHoraria }}</p>
+      </div>
+      <div style="background:#fff;border:1px solid #E6E3DC;border-radius:14px;padding:16px 18px">
+        <p style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.06em;color:#A0A4A8;margin:0 0 6px">HORÁRIO</p>
+        <p style="margin:0;font-weight:600;font-size:15px">{{ curso.horario }}</p>
+      </div>
+      <div style="background:#fff;border:1px solid #E6E3DC;border-radius:14px;padding:16px 18px">
+        <p style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.06em;color:#A0A4A8;margin:0 0 6px">LOCAL</p>
+        <p style="margin:0;font-weight:600;font-size:15px">{{ curso.sala }}</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="ementa" style="border-top:1px solid #EDEAE2;background:#fff">
+    <div style="max-width:1180px;margin:0 auto;padding:64px 28px;display:grid;grid-template-columns:260px 1fr;gap:56px">
+      <div>
+        <p style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.08em;color:#1B5FA8;margin:0 0 10px">01 / EMENTA</p>
+        <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:28px;letter-spacing:-0.02em;margin:0;line-height:1.15">Ementa e objetivos</h2>
+      </div>
+      <div style="max-width:70ch">
+        <p style="margin:0 0 32px;font-size:17px;line-height:1.72;color:#4A4F55;text-wrap:pretty">{{ curso.ementa }}</p>
+        <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:16px;margin:0 0 14px">Objetivos de aprendizagem</h3>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:32px">
+          <sc-for list="{{ curso.objetivos }}" as="o" hint-placeholder-count="3">
+            <div style="display:flex;gap:12px;align-items:flex-start">
+              <span style="width:6px;height:6px;border-radius:50%;background:#D8613C;margin-top:9px;flex:none"></span>
+              <p style="margin:0;font-size:16px;line-height:1.6;color:#4A4F55">{{ o }}</p>
+            </div>
+          </sc-for>
+        </div>
+        <div style="background:#FBFAF7;border:1px solid #E6E3DC;border-radius:14px;padding:20px 22px">
+          <p style="font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.06em;color:#1B5FA8;margin:0 0 8px">AVALIAÇÃO</p>
+          <p style="margin:0;font-size:16px;line-height:1.65;color:#4A4F55">{{ curso.avaliacao }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="bibliografia" style="border-top:1px solid #EDEAE2">
+    <div style="max-width:1180px;margin:0 auto;padding:64px 28px;display:grid;grid-template-columns:260px 1fr;gap:56px">
+      <div>
+        <p style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.08em;color:#1B5FA8;margin:0 0 10px">02 / LEITURAS</p>
+        <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:28px;letter-spacing:-0.02em;margin:0;line-height:1.15">Bibliografia</h2>
+      </div>
+      <div style="max-width:74ch">
+        <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:16px;margin:0 0 16px">Básica</h3>
+        <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:36px">
+          <sc-for list="{{ curso.bibliografiaBasica }}" as="b" hint-placeholder-count="2">
+            <p style="margin:0;font-size:16px;line-height:1.6;color:#4A4F55;padding-left:20px;border-left:2px solid #CEDEF2;text-wrap:pretty">{{ b }}</p>
+          </sc-for>
+        </div>
+        <sc-if value="{{ temComplementar }}" hint-placeholder-val="{{ true }}">
+          <div>
+            <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:16px;margin:0 0 16px">Complementar</h3>
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <sc-for list="{{ curso.bibliografiaComplementar }}" as="b" hint-placeholder-count="2">
+                <p style="margin:0;font-size:16px;line-height:1.6;color:#6B6F74;padding-left:20px;border-left:2px solid #EDEAE2;text-wrap:pretty">{{ b }}</p>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </section>
+
+  <section id="cronograma" style="border-top:1px solid #EDEAE2;background:#fff">
+    <div style="max-width:1180px;margin:0 auto;padding:64px 28px 80px">
+      <p style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.08em;color:#1B5FA8;margin:0 0 10px">03 / AULAS</p>
+      <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:28px;letter-spacing:-0.02em;margin:0 0 8px;line-height:1.15">Cronograma</h2>
+      <p style="font-size:16px;color:#6B6F74;margin:0 0 32px">Materiais liberados conforme o andamento do semestre.</p>
+
+      <div style="overflow-x:auto;border:1px solid #E6E3DC;border-radius:16px;background:#fff">
+        <table style="width:100%;min-width:960px;border-collapse:collapse;font-size:14.5px">
+          <thead>
+            <tr style="background:#FBFAF7">
+              <th style="text-align:left;padding:14px 16px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.06em;color:#8A8F95;font-weight:500;border-bottom:1px solid #E6E3DC;width:52px">Nº</th>
+              <th style="text-align:left;padding:14px 16px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.06em;color:#8A8F95;font-weight:500;border-bottom:1px solid #E6E3DC;width:84px">DATA</th>
+              <th style="text-align:left;padding:14px 16px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.06em;color:#8A8F95;font-weight:500;border-bottom:1px solid #E6E3DC;width:84px">HORÁRIO</th>
+              <th style="text-align:left;padding:14px 16px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.06em;color:#8A8F95;font-weight:500;border-bottom:1px solid #E6E3DC;min-width:260px">CONTEÚDO DA AULA</th>
+              <th style="text-align:left;padding:14px 16px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.06em;color:#8A8F95;font-weight:500;border-bottom:1px solid #E6E3DC">PRÉ-AULA</th>
+              <th style="text-align:left;padding:14px 16px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.06em;color:#8A8F95;font-weight:500;border-bottom:1px solid #E6E3DC">MATERIAL DA AULA</th>
+              <th style="text-align:left;padding:14px 16px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.06em;color:#8A8F95;font-weight:500;border-bottom:1px solid #E6E3DC">PÓS-AULA</th>
+            </tr>
+          </thead>
+          <tbody>
+            <sc-for list="{{ aulas }}" as="a" hint-placeholder-count="4">
+              <tr style="border-bottom:1px solid #F0EDE6" style-hover="background:#FCFBF9">
+                <td style="padding:16px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#1B5FA8;vertical-align:top">{{ a.n }}</td>
+                <td style="padding:16px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#4A4F55;vertical-align:top;white-space:nowrap">{{ a.data }}</td>
+                <td style="padding:16px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#8A8F95;vertical-align:top;white-space:nowrap">{{ a.horario }}</td>
+                <td style="padding:16px;vertical-align:top;line-height:1.5;color:#17191B;font-weight:500;text-wrap:pretty">{{ a.tema }}</td>
+                <td style="padding:16px;vertical-align:top">
+                  <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-start">
+                    <sc-for list="{{ a.pre }}" as="m" hint-placeholder-count="1">
+                      <sc-if value="{{ m.temUrl }}" hint-placeholder-val="{{ true }}">
+                        <a href="{{ m.url }}" style="font-size:13.5px;font-weight:500;border-bottom:1px solid #BFD3EC;line-height:1.4">{{ m.rotulo }}</a>
+                      </sc-if>
+                      <sc-if value="{{ m.semUrl }}" hint-placeholder-val="{{ false }}">
+                        <span style="font-size:13.5px;color:#A0A4A8;line-height:1.4">{{ m.rotulo }}</span>
+                      </sc-if>
+                    </sc-for>
+                    <sc-if value="{{ a.semPre }}" hint-placeholder-val="{{ false }}">
+                      <span style="color:#D5D2CA">—</span>
+                    </sc-if>
+                  </div>
+                </td>
+                <td style="padding:16px;vertical-align:top">
+                  <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-start">
+                    <sc-for list="{{ a.aula }}" as="m" hint-placeholder-count="1">
+                      <sc-if value="{{ m.temUrl }}" hint-placeholder-val="{{ true }}">
+                        <a href="{{ m.url }}" style="font-size:13.5px;font-weight:500;border-bottom:1px solid #BFD3EC;line-height:1.4">{{ m.rotulo }}</a>
+                      </sc-if>
+                      <sc-if value="{{ m.semUrl }}" hint-placeholder-val="{{ false }}">
+                        <span style="font-size:13.5px;color:#A0A4A8;line-height:1.4">{{ m.rotulo }}</span>
+                      </sc-if>
+                    </sc-for>
+                    <sc-if value="{{ a.semAula }}" hint-placeholder-val="{{ false }}">
+                      <span style="color:#D5D2CA">—</span>
+                    </sc-if>
+                  </div>
+                </td>
+                <td style="padding:16px;vertical-align:top">
+                  <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-start">
+                    <sc-for list="{{ a.pos }}" as="m" hint-placeholder-count="1">
+                      <sc-if value="{{ m.temUrl }}" hint-placeholder-val="{{ true }}">
+                        <a href="{{ m.url }}" style="font-size:13.5px;font-weight:500;border-bottom:1px solid #BFD3EC;line-height:1.4">{{ m.rotulo }}</a>
+                      </sc-if>
+                      <sc-if value="{{ m.semUrl }}" hint-placeholder-val="{{ false }}">
+                        <span style="font-size:13.5px;color:#A0A4A8;line-height:1.4">{{ m.rotulo }}</span>
+                      </sc-if>
+                    </sc-for>
+                    <sc-if value="{{ a.semPos }}" hint-placeholder-val="{{ false }}">
+                      <span style="color:#D5D2CA">—</span>
+                    </sc-if>
+                  </div>
+                </td>
+              </tr>
+            </sc-for>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:13px;color:#A0A4A8;margin:14px 2px 0;font-family:'JetBrains Mono',monospace">Itens em cinza ainda não têm material publicado.</p>
+    </div>
+  </section>
+
+  <footer style="border-top:1px solid #EDEAE2">
+    <div style="max-width:1180px;margin:0 auto;padding:40px 28px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap">
+      <a href="index.html" style="font-weight:600;font-size:15px">← Voltar para todas as disciplinas</a>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#A0A4A8">{{ nomeProfessor }} · {{ emailProfessor }}</span>
+    </div>
+  </footer>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { d: null };
+  componentDidMount() {
+    import('./dados.js').then((m) => this.setState({ d: m }));
+  }
+  renderVals() {
+    const d = this.state.d;
+    if (!d) return {};
+    const slug = new URLSearchParams(location.search).get('d');
+    const curso = d.disciplinas.find((x) => x.slug === slug) || d.disciplinas[0];
+    const mat = (arr) =>
+      (arr || []).map((m) => ({ ...m, temUrl: !!m.url, semUrl: !m.url }));
+    return {
+      curso,
+      nomeProfessor: d.perfil.nome,
+      emailProfessor: d.perfil.email,
+      temComplementar: (curso.bibliografiaComplementar || []).length > 0,
+      aulas: (curso.cronograma || []).map((a) => ({
+        ...a,
+        n: String(a.n).padStart(2, '0'),
+        pre: mat(a.pre),
+        aula: mat(a.aula),
+        pos: mat(a.pos),
+        semPre: !(a.pre || []).length,
+        semAula: !(a.aula || []).length,
+        semPos: !(a.pos || []).length,
+      })),
+    };
+  }
+  componentDidUpdate() {
+    const d = this.state.d;
+    if (d) {
+      const slug = new URLSearchParams(location.search).get('d');
+      const c = d.disciplinas.find((x) => x.slug === slug) || d.disciplinas[0];
+      document.title = c.codigo + ' · ' + c.nome;
+    }
+  }
+}
+
+</script>
+</body>
+</html>
